@@ -2,15 +2,20 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CategoryComponent } from './components/category/category.component';
 import { LoginComponent } from './components/login/login.component';
+import { RegisterComponent } from './components/register/register.component';
 import { ProductAddComponent } from './components/product-add/product-add.component';
 import { ProductComponent } from './components/product/product.component';
+import { CartPageComponent } from './components/cart-page/cart-page.component';
+import { LoginGuard } from './guards/login.guard';
 
 const routes: Routes = [
-  {path:"",pathMatch:"full", component:ProductComponent},
-  {path:"products", component:ProductComponent},
-  {path:"products/category/:categoryId", component:ProductComponent},
-  {path:"products/add", component:ProductAddComponent},
-  {path:"login", component:LoginComponent}
+  { path: "", pathMatch: "full", redirectTo: "login" },
+  { path: "products", component: ProductComponent, canActivate: [LoginGuard], data: { animation: 'ProductsPage' } },
+  { path: "products/category/:categoryId", component: ProductComponent, canActivate: [LoginGuard], data: { animation: 'CategoryPage' } },
+  { path: "products/add", component: ProductAddComponent, canActivate: [LoginGuard], data: { animation: 'ProductAddPage' } },
+  { path: "cart", component: CartPageComponent, canActivate: [LoginGuard], data: { animation: 'CartPage' } },
+  { path: "login", component: LoginComponent, data: { animation: 'LoginPage' } },
+  { path: "register", component: RegisterComponent, data: { animation: 'RegisterPage' } }
 ];
 
 @NgModule({

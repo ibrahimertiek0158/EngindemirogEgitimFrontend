@@ -12,8 +12,13 @@ import { CartService } from 'src/app/services/cart.service';
 export class CartSummaryComponent implements OnInit {
   cartItems: CartItem[]=[];
 
+  isDropdownOpen: boolean = false;
+
   constructor(private cartService: CartService, private toastrService:ToastrService) {}
 
+  toggleDropdown() {
+    this.isDropdownOpen = !this.isDropdownOpen;
+  }
   ngOnInit(): void {
     this.getCart();
   }

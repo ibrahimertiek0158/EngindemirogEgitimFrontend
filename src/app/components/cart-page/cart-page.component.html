@@ -1,0 +1,31 @@
+<table class="table">
+  <thead>
+    <th scope="col">Ürün Adı</th>
+    <th scope="col">Fiyat</th>
+    <th scope="col">Adet</th>
+    <th scope="col">Toplam</th>
+    <th scope="col" class="text-end"></th>
+  </thead>
+  <tbody *ngFor="let cartItem of cartItems; let i = index">
+    <tr>
+      <td>{{ cartItem.product.productName }}</td>
+      <td>{{ cartItem.product.unitPrice | currency }}</td>
+      <td>{{ cartItem.quantity }}</td>
+      <td>{{ cartItem.product.unitPrice * cartItem.quantity | currency }}</td>
+      <td>
+        <button
+          (click)="removeFromCart(cartItem.product)"
+          class="btn btn-danger"
+        >
+          Sil
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<div class="text-end fw-bold mt-3">
+  Toplam: {{ getTotalPrice() | currency }};
+</div>
+<div class="text-end fw-bold mt-3">
+  Kdv'li Toplam:{{ getTotalPriceWithVat(18) | currency }}
+</div>

@@ -1,10 +1,33 @@
-<ul class="list-group">
-    <li  [class]="getAllCategoryClass()" routerLink = "/products">Tüm Ürünler</li>
-    <li (click)="setCurrentCategory(category)"
-    routerLink = "/products/category/{{category.categoryId}}"
-    *ngFor="let category of categories" 
-    [class]="getCurrentCategoryClass(category)">
-    {{category.categoryName}}</li>
-</ul>
-
-<h5 *ngIf="currentCategory">{{currentCategory.categoryName}} seçtiniz</h5>
+<div class="dropdown">
+  <button 
+    class="btn btn-primary dropdown-toggle w-100" 
+    type="button" 
+    (click)="toggleDropdown()"
+  >
+    {{ currentCategory ? currentCategory.categoryName : 'Tüm Ürünler' }}
+  </button>
+  <!-- [class.show]="isDropdownOpen" sayesinde Angular menüyü anında açar/kapatır -->
+  <ul class="dropdown-menu w-100" [class.show]="isDropdownOpen">
+    <li>
+      <a 
+        class="dropdown-item" 
+        routerLink="/products" 
+        (click)="clearCurrentCategory(); toggleDropdown()"
+        [class.active]="!currentCategory"
+      >
+        Tüm Ürünler
+      </a>
+    </li>
+    <li><hr class="dropdown-divider"></li>
+    <li *ngFor="let category of categories">
+      <a 
+        class="dropdown-item" 
+        (click)="setCurrentCategory(category); toggleDropdown()"
+        routerLink="/products/category/{{category.categoryId}}"
+        [class.active]="category === currentCategory"
+      >
+        {{ category.categoryName }}
+      </a>
+    </li>
+  </ul>
+</div>

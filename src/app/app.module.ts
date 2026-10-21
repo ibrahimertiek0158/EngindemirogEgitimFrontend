@@ -17,6 +17,8 @@ import {ToastrModule} from "ngx-toastr";
 import { CartSummaryComponent } from './components/cart-summary/cart-summary.component';
 import { ProductAddComponent } from './components/product-add/product-add.component';
 import { LoginComponent } from './components/login/login.component';
+import { RegisterComponent } from './components/register/register.component';
+import { CartPageComponent } from './components/cart-page/cart-page.component';
 
 @NgModule({
   declarations: [
@@ -29,7 +31,9 @@ import { LoginComponent } from './components/login/login.component';
     FilterPipePipe,
     CartSummaryComponent,
     ProductAddComponent,
-    LoginComponent
+    LoginComponent,
+    RegisterComponent,
+    CartPageComponent
   ],
   imports: [
     BrowserModule,

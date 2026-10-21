@@ -8,15 +8,21 @@ import { CategoryService } from 'src/app/services/category.service';
   styleUrls: ['./category.component.css']
 })
 export class CategoryComponent implements OnInit {
-
+  
   categories : Category[]=[];
   currentCategory :Category;
+  isDropdownOpen=false;
+  
   constructor(private categoryService:CategoryService) { }
-
+  
   ngOnInit(): void {
     this.getCategories();
   }
-
+  
+  toggleDropdown(){
+    this.isDropdownOpen=!this.isDropdownOpen;
+  }
+  
   getCategories() {
     this.categoryService.getCategories().subscribe(response=>{
       this.categories = response.data
@@ -42,5 +48,9 @@ export class CategoryComponent implements OnInit {
         return "list-group-item"
        }
   }
+  clearCurrentCategory(){
+    this.currentCategory =null as any;
+  }
+
 
 }

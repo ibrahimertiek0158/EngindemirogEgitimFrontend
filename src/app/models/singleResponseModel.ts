@@ -1,5 +1,7 @@
-import { ResponseModel } from "./responseModel";
+//Bu kod api den gelen tek bir veriyi karşılamak için kullanılır.
 
-export interface SingleResponseModel<T> extends ResponseModel{
-    data:T
+import { ResponseModel } from './responseModel';
+
+export interface SingleResponseModel<T> extends ResponseModel {
+  data: T;
 }

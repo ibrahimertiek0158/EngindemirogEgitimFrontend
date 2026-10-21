@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-navi',
@@ -7,9 +8,17 @@ import { Component, OnInit } from '@angular/core';
 })
 export class NaviComponent implements OnInit {
 
-  constructor() { }
+  constructor(private router:Router) { }
 
   ngOnInit(): void {
+  }
+
+  isLoggedIn(){
+    return localStorage.getItem("token")!=null
+  }
+  logOut(){
+    localStorage.removeItem("token")
+    this.router.navigate(["login"])
   }
 
 }
