@@ -12,7 +12,7 @@ export class TodoService {
 
   constructor(private httpClient: HttpClient) { }
 
-  getTodos():Observable<Todo[]> {
+  getTodos(): Observable<Todo[]> {
     return this.httpClient.get<Todo[]>(this.apiUrl);
   }
 }

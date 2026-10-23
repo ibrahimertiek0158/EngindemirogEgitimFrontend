@@ -34,16 +34,21 @@ export class CartPageComponent implements OnInit {
   }
   getTotalPrice() {
     let total = 0;
-    for (let cartItem of this.cartItems) {
+    for (const cartItem of this.cartItems) {
       total += cartItem.product.unitPrice * cartItem.quantity;
     }
     return total;
   }
   getTotalPriceWithVat(rate: number) {
     let total = 0;
-    for (let cartItem of this.cartItems) {
+    for (const cartItem of this.cartItems) {
       total += cartItem.product.unitPrice * cartItem.quantity;
     }
     return total + (total * rate) / 100;
   }
+  clearCart(){
+    this.cartService.clearCart();
+    this.toastrService.success('Sepet Temizlendi');
+  }
+
 }

@@ -10,11 +10,11 @@ import { CartService } from 'src/app/services/cart.service';
   styleUrls: ['./cart-summary.component.css'],
 })
 export class CartSummaryComponent implements OnInit {
-  cartItems: CartItem[]=[];
+  cartItems: CartItem[] = [];
 
-  isDropdownOpen: boolean = false;
+  isDropdownOpen = false;
 
-  constructor(private cartService: CartService, private toastrService:ToastrService) {}
+  constructor(private cartService: CartService, private toastrService: ToastrService) {}
 
   toggleDropdown() {
     this.isDropdownOpen = !this.isDropdownOpen;
@@ -27,8 +27,8 @@ export class CartSummaryComponent implements OnInit {
     this.cartItems = this.cartService.list();
   }
 
-  removeFromCart(product:Product){
+  removeFromCart(product: Product){
     this.cartService.removeFromCart(product);
-    this.toastrService.error("Silindi",product.productName + " sepetten silindi.")
+    this.toastrService.error('Silindi', product.productName + ' sepetten silindi.');
   }
 }

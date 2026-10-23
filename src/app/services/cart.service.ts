@@ -10,24 +10,27 @@ export class CartService {
 
   constructor() { }
 
-  addToCart(product:Product){
-    let item = CartItems.find(c=>c.product.productId===product.productId);
-    if(item){
-      item.quantity+=1;
+  addToCart(product: Product){
+    const item = CartItems.find(c => c.product.productId === product.productId);
+    if (item){
+      item.quantity += 1;
     }else{
-      let cartItem = new CartItem();
+      const cartItem = new CartItem();
       cartItem.product = product;
-      cartItem.quantity =1;
-      CartItems.push(cartItem)
+      cartItem.quantity = 1;
+      CartItems.push(cartItem);
     }
   }
 
-  removeFromCart(product:Product){
-    let item:CartItem = CartItems.find(c=>c.product.productId===product.productId);
-    CartItems.splice(CartItems.indexOf(item),1);
+  removeFromCart(product: Product){
+    const item: CartItem = CartItems.find(c => c.product.productId === product.productId);
+    CartItems.splice(CartItems.indexOf(item), 1);
   }
 
-  list():CartItem[]{
+  list(): CartItem[]{
     return CartItems;
+  }
+  clearCart(){
+    CartItems.length = 0;
   }
 }

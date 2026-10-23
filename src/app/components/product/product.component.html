@@ -53,21 +53,20 @@
   </tr>
 </tbody>
 </table> -->
-<div class="row g-3">
-  <div *ngFor="let product of products | filterPipe: filterText" class="card" style="width: 18rem;">
+<div class="row g-3 justify-content-center">
+  <div *ngFor="let product of products | filterPipe: filterText" class="card col-12 col-sm-6 col-md-3 col-lg-3">
     <img src="assets/Adsiz.png" class="card-img-top" alt="{{ product.productName }}">
-    <div class="card-body">
+    <div class="card-body h-50">
       <h5 class="card-title">{{product.productName | uppercase }}</h5>
       <p class="card-text">{{product.unitPrice | currency }}</p>
       <button
           (click)="addToCart(product)"
           type="button"
-          class="btn btn-success"
+          class="btn btn-success mt-auto"
           >
           Sepete ekle
         </button>
     </div>
   </div>
-
 </div>
 

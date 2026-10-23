@@ -23,6 +23,9 @@
     </tr>
   </tbody>
 </table>
+<div class="button">
+  <button class="btn btn-danger" (click)="clearCart()">Sepeti Temizle</button>
+</div>
 <div class="text-end fw-bold mt-3">
   Toplam: {{ getTotalPrice() | currency }};
 </div>

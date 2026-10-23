@@ -9,18 +9,18 @@ import { fadeAnimation } from './animations';
   animations: [fadeAnimation]
 })
 export class AppComponent {
-  title: string = 'northwind';
-  user: string = 'Engin Demiroğ';
-  
+  title = 'northwind';
+  user = 'Engin Demiroğ';
+
   isLoggedIn(){
-    return localStorage.getItem("token") !== null;
+    return localStorage.getItem('token') !== null;
   }
 
   prepareRoute(outlet: RouterOutlet) {
     return (
       outlet &&
       outlet.activatedRouteData &&
-      outlet.activatedRouteData['animation']
+      outlet.activatedRouteData.animation
     );
   }
 

@@ -35,7 +35,7 @@ export class RegisterComponent implements OnInit {
 
   register() {
     if (this.registerForm.valid) {
-      let registerModel = Object.assign({}, this.registerForm.value);
+      const registerModel = Object.assign({}, this.registerForm.value);
 
       this.authService.register(registerModel).subscribe(
         (response) => {

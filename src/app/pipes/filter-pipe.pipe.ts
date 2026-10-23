@@ -1,4 +1,4 @@
-//Bu kod arama kutucuğuna ürün ismini yazdığımızda onları filtrelemeye yarar.
+// Bu kod arama kutucuğuna ürün ismini yazdığımızda onları filtrelemeye yarar.
 
 import { Pipe, PipeTransform } from '@angular/core';
 import { Product } from '../models/product';
