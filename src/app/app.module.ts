@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import {HttpClientModule} from '@angular/common/http';
+import {HttpClientModule, HTTP_INTERCEPTORS} from '@angular/common/http';
+import { AuthInterceptor } from './interceptors/auth.interceptor';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
@@ -19,6 +20,7 @@ import { ProductAddComponent } from './components/product-add/product-add.compon
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
 import { CartPageComponent } from './components/cart-page/cart-page.component';
+import { UserManagementComponent } from './components/user-management/user-management.component';
 
 @NgModule({
   declarations: [
@@ -33,7 +35,8 @@ import { CartPageComponent } from './components/cart-page/cart-page.component';
     ProductAddComponent,
     LoginComponent,
     RegisterComponent,
-    CartPageComponent
+    CartPageComponent,
+    UserManagementComponent
   ],
   imports: [
     BrowserModule,
@@ -46,7 +49,9 @@ import { CartPageComponent } from './components/cart-page/cart-page.component';
       positionClass: 'toast-bottom-right'
     })
   ],
-  providers: [],
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -57,6 +57,154 @@ export class AuthService {
     return roles.includes("admin");
   }
 
+  hasRole(rolename: string):boolean {
+    const roles = this.getRoles();
+    return roles.some(role=>role.toLowerCase() === rolename.toLowerCase());
+  }
+
+  canAddProduct():boolean{
+    return this.isAdmin()|| this.hasRole("product.add"); 
+  }
+
+  canUpdateProduct():boolean{
+    return this.isAdmin()|| this.hasRole("product.update");
+  }
+
+  canDeleteProduct():boolean{
+    return this.isAdmin()|| this.hasRole("product.delete");
+  }
+
+  canAddCategory():boolean{
+    return this.isAdmin()|| this.hasRole("category.add");
+  }
+
+  canUpdateCategory():boolean{
+    return this.isAdmin()|| this.hasRole("category.update");
+  }
+
+  canDeleteCategory():boolean{
+    return this.isAdmin()|| this.hasRole("category.delete");
+  }
+
+  canAddImage():boolean{
+    return this.isAdmin()|| this.hasRole("image.add");
+  }
+
+  canUpdateImage():boolean{
+    return this.isAdmin()|| this.hasRole("image.update");
+  }
+
+  canDeleteImage():boolean{
+    return this.isAdmin()|| this.hasRole("image.delete");
+  }
+
+  canAddCustomer():boolean{
+    return this.isAdmin()|| this.hasRole("customer.add");
+  }
+
+  canUpdateCustomer():boolean{
+    return this.isAdmin()|| this.hasRole("customer.update");
+  }
+
+  canDeleteCustomer():boolean{
+    return this.isAdmin()|| this.hasRole("customer.delete");
+  }
+
+  canAddEmployee():boolean{
+    return this.isAdmin()|| this.hasRole("employee.add");
+  }
+
+  canUpdateEmployee():boolean{
+    return this.isAdmin()|| this.hasRole("employee.update");
+  }
+
+  canDeleteEmployee():boolean{
+    return this.isAdmin()|| this.hasRole("employee.delete");
+  }
+
+  canAddOrder():boolean{
+    return this.isAdmin()|| this.hasRole("order.add");
+  }
+
+  canUpdateOrder():boolean{
+    return this.isAdmin()|| this.hasRole("order.update");
+  }
+
+  canDeleteOrder():boolean{
+    return this.isAdmin()|| this.hasRole("order.delete");
+  }
+
+  canAddOrderDetail():boolean{
+    return this.isAdmin()|| this.hasRole("orderDetail.add");
+  }
+
+  canUpdateOrderDetail():boolean{
+    return this.isAdmin()|| this.hasRole("orderDetail.update");
+  }
+
+  canDeleteOrderDetail():boolean{
+    return this.isAdmin()|| this.hasRole("orderDetail.delete");
+  }
+
+  canAddUser():boolean{
+    return this.isAdmin()|| this.hasRole("user.add");
+  }
+
+  canUpdateUser():boolean{
+    return this.isAdmin()|| this.hasRole("user.update");
+  }
+
+  canDeleteUser():boolean{
+    return this.isAdmin()|| this.hasRole("user.delete");
+  }
+
+  canAddUserClaim():boolean{
+    return this.isAdmin()|| this.hasRole("userClaim.add");
+  }
+
+  canUpdateUserClaim():boolean{
+    return this.isAdmin()|| this.hasRole("userClaim.update");
+  }
+
+  canDeleteUserClaim():boolean{
+    return this.isAdmin()|| this.hasRole("userClaim.delete");
+  }
+
+  canAddRole():boolean{
+    return this.isAdmin()|| this.hasRole("role.add");
+  }
+
+  canUpdateRole():boolean{
+    return this.isAdmin()|| this.hasRole("role.update");
+  }
+
+  canDeleteRole():boolean{
+    return this.isAdmin()|| this.hasRole("role.delete");
+  }
+
+  canAddRoleClaim():boolean{
+    return this.isAdmin()|| this.hasRole("roleClaim.add");
+  }
+
+  canUpdateRoleClaim():boolean{
+    return this.isAdmin()|| this.hasRole("roleClaim.update");
+  }
+
+  canDeleteRoleClaim():boolean{
+    return this.isAdmin()|| this.hasRole("roleClaim.delete");
+  }
+
+  canAddUserImage():boolean{
+    return this.isAdmin()|| this.hasRole("userImage.add");
+  }
+
+  canUpdateUserImage():boolean{
+    return this.isAdmin()|| this.hasRole("userImage.update");
+  }
+
+  canDeleteUserImage():boolean{
+    return this.isAdmin()|| this.hasRole("userImage.delete");
+  }
 
 
 }

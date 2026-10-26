@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-navi',
@@ -8,17 +9,25 @@ import { Router } from '@angular/router';
 })
 export class NaviComponent implements OnInit {
 
-  constructor(private router: Router) { }
+  constructor(private router: Router, private authService: AuthService) { }
 
   ngOnInit(): void {
   }
 
-  isLoggedIn(){
-    return localStorage.getItem('token') != null;
+  isLoggedIn(): boolean {
+    return this.authService.isAuthenticated();
   }
-  logOut(){
-    localStorage.removeItem('token');
+
+  isAdmin(): boolean {
+    return this.authService.isAdmin();
+  }
+
+  logOut(): void {
+    this.authService.logOut();
     this.router.navigate(['login']);
+  }
+  canAddProduct(): boolean {
+    return this.authService.canAddProduct();
   }
 
 }

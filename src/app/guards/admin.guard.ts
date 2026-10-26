@@ -24,9 +24,10 @@ export class AdminGuard implements CanActivate {
     }
     if(!this.authService.isAdmin()){
       this.toastrService.error("Bu sayfaya erişim yetkiniz bulunmamaktadır.", "Erişim Reddedildi.");
-      this.router.navigate(["/"]);
+      this.router.navigate(["/products"]);
       return false;
     }
+
+    return true;
   }
-  
 }

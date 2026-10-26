@@ -1,0 +1,123 @@
+<div class="container py-4">
+  <div class="row mb-4">
+    <div class="col-12 d-flex justify-content-between align-items-center">
+      <div>
+        <h2 class="h3 fw-bold text-dark mb-1">
+          <i class="bi bi-people-fill text-primary me-2"></i>Kullanıcı & Rol Yönetimi
+        </h2>
+        <p class="text-muted small mb-0">Sistemdeki kullanıcıları görüntüleyin ve yetki (claim) atamalarını yönetin.</p>
+      </div>
+      <button class="btn btn-outline-primary btn-sm" (click)="getUsers()" [disabled]="loading">
+        <i class="bi bi-arrow-clockwise me-1"></i>Yenile
+      </button>
+    </div>
+  </div>
+
+  <!-- Kullanıcı Tablosu Kartı -->
+  <div class="card shadow-sm border-0 rounded-3">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col" class="ps-4"># ID</th>
+              <th scope="col">Ad Soyad</th>
+              <th scope="col">E-Posta</th>
+              <th scope="col">Durum</th>
+              <th scope="col" class="text-end pe-4">İşlemler</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="loading">
+              <td colspan="5" class="text-center py-4 text-muted">
+                <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                Kullanıcılar yükleniyor...
+              </td>
+            </tr>
+
+            <tr *ngIf="!loading && users.length === 0">
+              <td colspan="5" class="text-center py-4 text-muted">
+                Kayıtlı kullanıcı bulunamadı.
+              </td>
+            </tr>
+
+            <tr *ngFor="let user of users">
+              <td class="ps-4 fw-bold text-secondary">{{ user.id }}</td>
+              <td>
+                <div class="d-flex align-items-center">
+                  <div class="avatar-circle me-3">
+                    {{ user.firstName[0] | uppercase }}{{ user.lastName[0] | uppercase }}
+                  </div>
+                  <div>
+                    <div class="fw-semibold">{{ user.firstName }} {{ user.lastName }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>{{ user.email }}</td>
+              <td>
+                <span class="badge" [ngClass]="user.status ? 'bg-success' : 'bg-secondary'">
+                  {{ user.status ? 'Aktif' : 'Pasif' }}
+                </span>
+              </td>
+              <td class="text-end pe-4">
+                <button class="btn btn-sm btn-primary rounded-pill px-3" (click)="openRoleModal(user)">
+                  <i class="bi bi-shield-lock me-1"></i>Rolleri Yönet
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Rol Atama Modalı (Backdrop ile) -->
+<div *ngIf="isModalOpen" class="modal-backdrop-custom d-flex align-items-center justify-content-center">
+  <div class="modal-card bg-white rounded-3 shadow-lg p-4">
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+      <div>
+        <h5 class="modal-title fw-bold text-dark mb-0">
+          <i class="bi bi-shield-check text-primary me-2"></i>Rolleri Düzenle
+        </h5>
+        <small class="text-muted" *ngIf="selectedUser">
+          {{ selectedUser.firstName }} {{ selectedUser.lastName }} ({{ selectedUser.email }})
+        </small>
+      </div>
+      <button type="button" class="btn-close" (click)="closeRoleModal()"></button>
+    </div>
+
+    <div class="modal-body py-2">
+      <p class="text-muted small mb-3">Kullanıcıya atanmasını istediğiniz yetkileri işaretleyin:</p>
+
+      <div *ngIf="allClaims.length === 0" class="text-muted text-center py-3">
+        Sistemde tanımlı rol bulunamadı.
+      </div>
+
+      <div class="row g-2">
+        <div class="col-12 col-md-6" *ngFor="let claim of allClaims">
+          <div class="form-check form-switch p-2 border rounded-2 d-flex align-items-center justify-content-between">
+            <label class="form-check-label fw-medium ms-2 cursor-pointer" [for]="'claim-' + claim.id">
+              {{ claim.name }}
+            </label>
+            <input 
+              class="form-check-input ms-0 cursor-pointer" 
+              type="checkbox" 
+              [id]="'claim-' + claim.id" 
+              [checked]="isClaimSelected(claim.id)" 
+              (change)="onClaimToggle(claim.id, $event)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2 border-top pt-3 mt-4">
+      <button type="button" class="btn btn-outline-secondary" (click)="closeRoleModal()">
+        İptal
+      </button>
+      <button type="button" class="btn btn-primary" (click)="saveUserRoles()">
+        <i class="bi bi-check-lg me-1"></i>Kaydet
+      </button>
+    </div>
+  </div>
+</div>
