@@ -52,6 +52,31 @@ export class AuthService {
     }
   }
 
+  getUserName(): string {
+  const token = localStorage.getItem("token");
+  if (!token) return "";
+  try {
+    // Türkçe karakterleri (ğ, ş, ı vb.) hatasız okumak için güvenli çözümleme
+    const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const jsonPayload = decodeURIComponent(
+      atob(base64)
+        .split('')
+        .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+        .join('')
+    );
+    const payload = JSON.parse(jsonPayload);
+    // .NET'in eklediği Name claim'i
+    const nameClaim = payload["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name"] 
+                   || payload["name"] 
+                   || payload["unique_name"];
+    return nameClaim || "";
+  } catch (error) {
+    console.error("Token ayrıştırma hatası", error);
+    return "";
+  }
+}
+
+
   isAdmin(): boolean{
     const roles = this.getRoles();
     return roles.includes("admin");
