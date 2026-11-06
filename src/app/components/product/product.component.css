@@ -1,0 +1,57 @@
+/* Ürün Kartı Genel Stili */
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Kalp Butonunun Konumu (Sağ Üst Köşe - Şeffaf ve Yuvarlaksız) */
+.heart-container {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 10;
+  width: 50px;
+  height: 50px;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  user-select: none;
+}
+
+.heart-container:hover {
+  transform: scale(1.15);
+  background: transparent;
+}
+
+/* CodePen Sprite Kalp Animasyonu */
+.heart-btn {
+  width: 60px;
+  height: 60px;
+  background: url("https://cssanimation.rocks/images/posts/steps/heart.png") no-repeat;
+  background-position: left;
+  background-size: 2900%;
+  pointer-events: none; /* Tıklamayı ana konteynere aktarır */
+}
+
+/* Tıklandığında çalışan adım adım patlama animasyonu */
+.heart-btn.is-active {
+  animation: heart-burst 0.8s steps(28) forwards;
+}
+
+@keyframes heart-burst {
+  0% {
+    background-position: left;
+  }
+  100% {
+    background-position: right;
+  }
+}

@@ -76,6 +76,21 @@ export class AuthService {
   }
 }
 
+  getUserId(): number {
+    const token = localStorage.getItem("token");
+    if (!token) return 0;
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      const idClaim = payload["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier"] 
+                   || payload["nameid"] 
+                   || payload["sub"];
+      return idClaim ? Number(idClaim) : 0;
+    } catch (error) {
+      console.error("User ID çözümlenemedi", error);
+      return 0;
+    }
+  }
+
 
   isAdmin(): boolean{
     const roles = this.getRoles();

@@ -21,6 +21,8 @@ import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
 import { CartPageComponent } from './components/cart-page/cart-page.component';
 import { UserManagementComponent } from './components/user-management/user-management.component';
+import { PaymentComponent } from './components/payment/payment.component';
+import { FilterComponent } from './components/filter/filter.component';
 
 @NgModule({
   declarations: [
@@ -36,7 +38,9 @@ import { UserManagementComponent } from './components/user-management/user-manag
     LoginComponent,
     RegisterComponent,
     CartPageComponent,
-    UserManagementComponent
+    UserManagementComponent,
+    PaymentComponent,
+    FilterComponent
   ],
   imports: [
     BrowserModule,

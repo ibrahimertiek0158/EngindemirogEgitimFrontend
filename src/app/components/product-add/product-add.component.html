@@ -1,54 +1,80 @@
 <div class="content">
-    <div class="col-md-12">
-        <div class="card">
-            <div class="card-header"><h5 class="title">Ürün ekle</h5></div>
-            <div class="card-body">
-                <form [formGroup]="productAddForm">
-                    <div class="mb-3">
-                        <label for="productName">Ürün adı</label>
-                        <div class="form-group">
-                            <input type="text" 
-                            id="productName" 
-                            formControlName="productName" class="form-control" 
-                            placeholder="Ürün adı"/>
-                        </div>
-                    </div>
-                   
-                    <div class="mb-3">
-                        <label for="categoryId">Kategori</label>
-                        <div class="form-group">
-                            <input type="number" 
-                            id="categoryId" 
-                            formControlName="categoryId" class="form-control" 
-                            placeholder="Kategori"/>
-                        </div>
-                    </div>
-                   <div class="mb-3">
-                    <label for="unitsInStock">Stok Adedi</label>
-                    <div class="form-group">
-                        <input type="number" 
-                        id="unitsInStock" 
-                        formControlName="unitsInStock" class="form-control" 
-                        placeholder="Stok adedi"/>
-                    </div>
-                   </div>
-                    <div  class="mb-3">
-                        <label for="unitPrice">Birim Fiyatı</label>
-                        <div class="form-group">
-                            <input type="number" 
-                            id="unitPrice" 
-                            formControlName="unitPrice" class="form-control" 
-                            placeholder="Fiyatı"/>
-                        </div>
-                    </div>
-                    
-                </form>
+  <div class="col-md-12">
+    <div class="card shadow-sm border-0 rounded-3">
+      <div class="card-header bg-white py-3">
+        <h5 class="title mb-0 fw-bold text-dark">Ürün Ekle</h5>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="productAddForm">
+          <!-- Ürün Adı -->
+          <div class="mb-3">
+            <label for="productName" class="form-label fw-semibold">Ürün Adı</label>
+            <input
+              type="text"
+              id="productName"
+              formControlName="productName"
+              class="form-control"
+              placeholder="Ürün adı giriniz"
+            />
+          </div>
+
+          <!-- Kategori Dropdown ve Sağında '+' Butonu -->
+          <div class="mb-3">
+            <label for="categoryId" class="form-label fw-semibold">Kategori</label>
+            <div class="input-group">
+              <select
+                id="categoryId"
+                formControlName="categoryId"
+                class="form-select"
+              >
+                <option value="" disabled selected>Kategori Seçiniz...</option>
+                <option
+                  *ngFor="let category of categories"
+                  [value]="category.categoryId"
+                >
+                  {{ category.categoryName }}
+                </option>
+              </select>
+              <button
+                class="btn btn-outline-success"
+                type="button"
+                (click)="openAddCategoryModal()"
+                title="Yeni Kategori Ekle"
+              >
+                <i class="bi bi-plus-lg"></i> +
+              </button>
             </div>
-            <div class="card-footer">
-                <button class="btn btn-fill btn-primary" (click)="add()">Ekle</button>
-            </div>
-        </div>
-        
+          </div>
+
+          <!-- Stok Adedi -->
+          <div class="mb-3">
+            <label for="unitsInStock" class="form-label fw-semibold">Stok Adedi</label>
+            <input
+              type="number"
+              id="unitsInStock"
+              formControlName="unitsInStock"
+              class="form-control"
+              placeholder="Stok adedi giriniz"
+            />
+          </div>
+
+          <!-- Birim Fiyatı -->
+          <div class="mb-3">
+            <label for="unitPrice" class="form-label fw-semibold">Birim Fiyatı</label>
+            <input
+              type="number"
+              id="unitPrice"
+              formControlName="unitPrice"
+              class="form-control"
+              placeholder="Fiyat giriniz"
+            />
+          </div>
+        </form>
+      </div>
+
+      <div class="card-footer bg-white border-top-0 pb-3">
+        <button class="btn btn-primary px-4" (click)="add()">Ürünü Ekle</button>
+      </div>
     </div>
-    
+  </div>
 </div>

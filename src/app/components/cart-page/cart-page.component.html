@@ -23,8 +23,11 @@
     </tr>
   </tbody>
 </table>
-<div class="button">
+<div class="button mt-3 d-flex gap-2">
   <button class="btn btn-danger" (click)="clearCart()">Sepeti Temizle</button>
+  <button class="btn btn-success" routerLink="/payment" [disabled]="cartItems.length === 0">
+    Ödemeye Geç
+  </button>
 </div>
 <div class="text-end fw-bold mt-3">
   Toplam: {{ getTotalPrice() | currency }};

@@ -10,6 +10,8 @@ import { LoginGuard } from './guards/login.guard';
 import { AdminGuard } from './guards/admin.guard';
 import { ProductAddGuard } from './guards/product-add.guard';
 import { UserManagementComponent } from './components/user-management/user-management.component';
+import { PaymentComponent } from './components/payment/payment.component';
+import { FilterComponent } from './components/filter/filter.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -19,7 +21,9 @@ const routes: Routes = [
   { path: 'admin/users', component: UserManagementComponent, canActivate: [AdminGuard], data: { animation: 'UserManagementPage' } },
   { path: 'cart', component: CartPageComponent, canActivate: [LoginGuard], data: { animation: 'CartPage' } },
   { path: 'login', component: LoginComponent, data: { animation: 'LoginPage' } },
-  { path: 'register', component: RegisterComponent, data: { animation: 'RegisterPage' } }
+  { path: 'register', component: RegisterComponent, data: { animation: 'RegisterPage' } },
+  { path: 'payment', component: PaymentComponent, canActivate: [LoginGuard], data: { animation: 'PaymentPage' } },
+  { path: 'filter', component: FilterComponent, canActivate:[LoginGuard]}
 ];
 
 @NgModule({
