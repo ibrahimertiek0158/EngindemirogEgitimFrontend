@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/services/auth.service';
@@ -40,25 +41,13 @@ export class RegisterComponent implements OnInit {
       this.authService.register(registerModel).subscribe(
         (response) => {
           this.toastrService.success(response.message || 'Kayıt başarılı!', 'Başarılı');
-          if (response.data && response.data.token) {
-            localStorage.setItem('token', response.data.token);
-          }
           this.router.navigate(['/']);
         },
-        (responseError) => {
-          if (responseError.error?.Errors && responseError.error.Errors.length > 0) {
-            for (let i = 0; i < responseError.error.Errors.length; i++) {
-              this.toastrService.error(
-                responseError.error.Errors[i].ErrorMessage,
-                'Doğrulama hatası'
-              );
-            }
-          } else {
-            this.toastrService.error(
-              responseError.error?.message || responseError.error || 'Kayıt işlemi başarısız',
-              'Hata'
-            );
-          }
+        (responseError: HttpErrorResponse) => {
+          this.toastrService.error(
+            this.authService.getErrorMessage(responseError),
+            'Kayıt başarısız'
+          );
         }
       );
     } else {

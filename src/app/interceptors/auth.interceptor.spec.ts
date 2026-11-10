@@ -1,12 +1,20 @@
 import { TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { AuthInterceptor } from './auth.interceptor';
+import { AuthService } from '../services/auth.service';
 
 describe('AuthInterceptor', () => {
   beforeEach(() => TestBed.configureTestingModule({
+    imports: [
+      HttpClientTestingModule,
+      RouterTestingModule
+    ],
     providers: [
-      AuthInterceptor
-      ]
+      AuthInterceptor,
+      AuthService
+    ]
   }));
 
   it('should be created', () => {

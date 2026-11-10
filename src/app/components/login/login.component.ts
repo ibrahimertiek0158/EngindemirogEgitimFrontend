@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import {FormGroup, FormControl, Validators, FormBuilder  } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -27,17 +28,24 @@ export class LoginComponent implements OnInit {
   }
 
   login(){
-    if (this.loginForm.valid){
-      console.log(this.loginForm.value);
+    if (this.loginForm.valid) {
       const loginModel = Object.assign({}, this.loginForm.value);
 
       this.authService.login(loginModel).subscribe(response => {
-        this.toastrService.info(response.message);
-        localStorage.setItem('token', response.data.token);
+        this.toastrService.success(response.message || 'Giriş başarılı.', 'Başarılı');
         this.router.navigate(['products']);
-      }, responseError => {
-        this.toastrService.error(responseError.error);
+      }, (responseError: HttpErrorResponse) => {
+        this.toastrService.error(
+          this.authService.getErrorMessage(responseError),
+          'Giriş başarısız'
+        );
       });
+    } else {
+      this.loginForm.markAllAsTouched();
+      this.toastrService.warning(
+        'Lütfen e-posta ve parola alanlarını doldurun.',
+        'Eksik bilgi'
+      );
     }
   }
 

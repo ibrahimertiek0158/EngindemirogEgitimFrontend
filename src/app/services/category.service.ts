@@ -5,15 +5,21 @@ import { ListResponseModel } from '../models/listResponseModel';
 import { Category } from '../models/category';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CategoryService {
+  apiUrl = 'https://localhost:44314/api/categories';
 
-  apiUrl = 'https://localhost:44314/api/categories/getall';
-
-  constructor(private httpClient: HttpClient) { }
+  constructor(private httpClient: HttpClient) {}
 
   getCategories(): Observable<ListResponseModel<Category>> {
     return this.httpClient.get<ListResponseModel<Category>>(this.apiUrl);
+  }
+
+  add(category: Category): Observable<ListResponseModel<Category>> {
+    return this.httpClient.post<ListResponseModel<Category>>(
+      this.apiUrl,
+      category,
+    );
   }
 }

@@ -13,7 +13,7 @@ export class AppComponent {
   user = 'Engin Demiroğ';
 
   isLoggedIn(){
-    return localStorage.getItem('token') !== null;
+    return localStorage.getItem('accessToken') !== null;
   }
 
   prepareRoute(outlet: RouterOutlet) {

@@ -1,9 +1,14 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { Observable, throwError } from 'rxjs';
+import { catchError, tap } from 'rxjs/operators';
 import { LoginModel } from '../models/loginModel';
 import { RegisterModel } from '../models/registerModel';
+import { ResponseModel } from '../models/responseModel';
 import { SingleResponseModel } from '../models/singleResponseModel';
-import { TokenModel } from '../models/tokenModel';
+import { LoginTokenModel, TokenModel } from '../models/tokenModel';
 
 @Injectable({
   providedIn: 'root'
@@ -11,31 +16,189 @@ import { TokenModel } from '../models/tokenModel';
 export class AuthService {
 
   apiUrl = 'https://localhost:44314/api/auth/';
-  constructor(private httpClient: HttpClient) { }
+  private readonly accessTokenKey = 'accessToken';
+  private readonly refreshTokenKey = 'refreshToken';
+  private readonly accessTokenExpirationKey = 'accessTokenExpiration';
+
+  constructor(private httpClient: HttpClient, private router: Router) { }
 
   login(loginModel: LoginModel){
-    return this.httpClient.post<SingleResponseModel<TokenModel>>(this.apiUrl + 'login', loginModel);
+    return this.httpClient
+      .post<SingleResponseModel<LoginTokenModel>>(this.apiUrl + 'login', loginModel)
+      .pipe(tap(response => this.saveLoginTokens(response.data)));
   }
 
   register(registerModel: RegisterModel){
-    return this.httpClient.post<SingleResponseModel<TokenModel>>(this.apiUrl + 'register', registerModel);
+    return this.httpClient
+      .post<SingleResponseModel<TokenModel>>(this.apiUrl + 'register', registerModel)
+      .pipe(tap(response => this.saveLoginTokens(response.data)));
   }
 
   isAuthenticated(){
-    if (localStorage.getItem('token')){
-      return true;
-    }
-    else{
-      return false;
-    }
+    return !!this.getAccessToken();
   }
 
   logOut(){
-    localStorage.removeItem('token');
+    const refreshToken = this.getRefreshToken();
+    const accessToken = this.getAccessToken();
+
+    if (refreshToken) {
+      this.httpClient.post<ResponseModel>(
+        this.apiUrl + 'logout',
+        { refreshToken },
+        accessToken ? {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        } : {}
+      ).subscribe({
+        error: error => console.error('Logout isteği başarısız:', error)
+      });
+    }
+
+    localStorage.removeItem(this.accessTokenKey);
+    localStorage.removeItem(this.refreshTokenKey);
+    localStorage.removeItem(this.accessTokenExpirationKey);
+    this.router.navigate(['/login']);
+  }
+
+  refreshToken(): Observable<SingleResponseModel<TokenModel>> {
+    const refreshToken = this.getRefreshToken();
+
+    if (!refreshToken) {
+      this.logOut();
+      return throwError(() => new Error('Refresh token bulunamadı.'));
+    }
+
+    return this.httpClient
+      .post<SingleResponseModel<TokenModel>>(
+        this.apiUrl + 'refreshtoken',
+        { refreshToken }
+      )
+      .pipe(
+        tap(response => this.saveTokens(response.data)),
+        catchError(error => {
+          this.logOut();
+          return throwError(() => error);
+        })
+      );
+  }
+
+  saveTokens(tokens: TokenModel): void {
+    localStorage.setItem(this.accessTokenKey, tokens.accessToken.token);
+    localStorage.setItem(this.refreshTokenKey, tokens.refreshToken.token);
+    localStorage.setItem(
+      this.accessTokenExpirationKey,
+      tokens.accessToken.expiration
+    );
+  }
+
+  private saveLoginTokens(tokens: LoginTokenModel): void {
+    if (this.isTokenModel(tokens)) {
+      this.saveTokens(tokens);
+      return;
+    }
+
+    localStorage.setItem(this.accessTokenKey, tokens.token);
+    localStorage.removeItem(this.refreshTokenKey);
+    localStorage.setItem(this.accessTokenExpirationKey, tokens.expiration);
+  }
+
+  private isTokenModel(tokens: LoginTokenModel): tokens is TokenModel {
+    return !!tokens &&
+      !!(tokens as TokenModel).accessToken &&
+      !!(tokens as TokenModel).refreshToken;
+  }
+
+  getErrorMessage(error: HttpErrorResponse): string {
+    if (!error) {
+      return 'Beklenmeyen bir hata oluştu.';
+    }
+
+    if (error.status === 0) {
+      return 'Sunucuya bağlanılamadı. Backend adresini ve CORS ayarlarını kontrol edin.';
+    }
+
+    const payload = error.error;
+    if (typeof payload === 'string' && payload.trim()) {
+      return payload;
+    }
+
+    if (payload && typeof payload === 'object') {
+      if (typeof payload.message === 'string' && payload.message.trim()) {
+        return payload.message;
+      }
+
+      if (typeof payload.Message === 'string' && payload.Message.trim()) {
+        return payload.Message;
+      }
+
+      if (Array.isArray(payload.Errors)) {
+        const errors: Array<{
+          ErrorMessage?: string;
+          message?: string;
+          Message?: string;
+        }> = payload.Errors;
+        const messages: string[] = errors
+          .map(item => item.ErrorMessage || item.message || item.Message || '')
+          .filter(message => message.trim().length > 0);
+        if (messages.length) {
+          return messages.join(' ');
+        }
+      }
+
+      if (payload.errors && typeof payload.errors === 'object') {
+        const messages: string[] = [];
+        Object.keys(payload.errors).forEach(key => {
+          const value = payload.errors[key];
+          if (Array.isArray(value)) {
+            value.forEach(message => {
+              if (typeof message === 'string' && message.trim()) {
+                messages.push(message);
+              }
+            });
+          } else if (typeof value === 'string' && value.trim()) {
+            messages.push(value);
+          }
+        });
+        if (messages.length) {
+          return messages.join(' ');
+        }
+      }
+    }
+
+    if (error.status === 401) {
+      return 'E-posta veya parola hatalı.';
+    }
+
+    if (error.status >= 500) {
+      return 'Sunucuda bir hata oluştu. Lütfen daha sonra tekrar deneyin.';
+    }
+
+    return error.statusText || 'Giriş işlemi başarısız.';
+  }
+
+  getAccessToken(): string | null {
+    return localStorage.getItem(this.accessTokenKey);
+  }
+
+  getRefreshToken(): string | null {
+    return localStorage.getItem(this.refreshTokenKey);
+  }
+
+  shouldRefreshToken(): boolean {
+    if (!this.getAccessToken() || !this.getRefreshToken()) {
+      return false;
+    }
+
+    const expiration = localStorage.getItem(this.accessTokenExpirationKey);
+    if (!expiration) {
+      return true;
+    }
+
+    return Date.now() >= new Date(expiration).getTime() - (5 * 60 * 1000);
   }
 
   getRoles(): string[]{
-    const token= localStorage.getItem("token");
+    const token = this.getAccessToken();
     if(!token) return [];
 
     try {
@@ -53,7 +216,7 @@ export class AuthService {
   }
 
   getUserName(): string {
-  const token = localStorage.getItem("token");
+  const token = this.getAccessToken();
   if (!token) return "";
   try {
     // Türkçe karakterleri (ğ, ş, ı vb.) hatasız okumak için güvenli çözümleme
@@ -77,7 +240,7 @@ export class AuthService {
 }
 
   getUserId(): number {
-    const token = localStorage.getItem("token");
+    const token = this.getAccessToken();
     if (!token) return 0;
     try {
       const payload = JSON.parse(atob(token.split('.')[1]));
